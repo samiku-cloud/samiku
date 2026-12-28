@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sami Kuusela – Video Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">SAMI KUUSELA</a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+  <section id="work">
+    <h1>Video Editor</h1>
+    <div class="filters" role="group" aria-label="Filter work">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="Commercials" aria-pressed="false">Commercials</button>
+      <button data-f="Corporate" aria-pressed="false">Corporate</button>
+      <button data-f="Documentary" aria-pressed="false">Documentary</button>
+      <button data-f="Short-form" aria-pressed="false">Short-form</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="muted" id="empty" hidden>Coming soon.</p>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>[Draft text – replace with your own.] I am a video editor based in [city]. I cut commercials, corporate films and short-form content, with a focus on rhythm and story.</p>
+    <p class="muted">Tools: DaVinci Resolve · [add others]</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:samiku@gmail.com">samiku@gmail.com</a> &nbsp;/&nbsp; <a href="tel:+358503100678">050 3100 678</a></p>
+  </section>
+</main>
+<footer>
+  © <span id="year"></span> Sami Kuusela
+  <details id="privacy">
+    <summary>Privacy notice</summary>
+    <p><b>Controller:</b> Sami Kuusela, <a href="mailto:samiku@gmail.com">samiku@gmail.com</a></p>
+    <p><b>This site</b> sets no cookies of its own and uses no analytics or tracking. The server that hosts the site may keep technical logs, such as IP addresses, to run it securely.</p>
+    <p><b>Embedded videos:</b> some work is shown with players from YouTube (Google), Instagram (Meta) and TikTok. A player is loaded only when you choose to watch. The provider then receives data such as your IP address and browser details, may set cookies or use similar storage, and may process data outside the EU/EEA. Its own privacy policy applies:</p>
+    <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google / YouTube</a> · <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/en" target="_blank" rel="noopener">TikTok</a></p>
+    <p><b>Contacting me:</b> if you email or call, I use your details only to reply and to handle the matter, and keep them no longer than that requires.</p>
+    <p><b>Your rights:</b> you can ask to see, correct or delete your personal data by emailing me. You can also complain to the <a href="https://tietosuoja.fi/en/home" target="_blank" rel="noopener">Office of the Data Protection Ombudsman</a>.</p>
+  </details>
+</footer>
+
+<dialog id="project">
+  <button class="close" aria-label="Close">×</button>
+  <img id="p-img" alt="">
+  <div id="p-embed" hidden></div>
+  <button id="p-load" hidden>▶ Watch here (loads content from Instagram)</button>
+  <div class="body">
+    <h3 id="p-title"></h3>
+    <dl>
+      <div><dt>Category</dt><dd id="p-cat"></dd></div>
+      <div><dt>Year</dt><dd id="p-year">[year]</dd></div>
+      <div><dt>My role</dt><dd id="p-role">[role]</dd></div>
+      <div><dt>Production</dt><dd id="p-company">[company]</dd></div>
+    </dl>
+    <p><a id="p-link" target="_blank" rel="noopener" hidden></a></p>
+    <p class="muted" id="p-note">The project video (Vimeo / YouTube) goes here.</p>
+  </div>
+</dialog>
+<script>
+// Työt: muokkaa tätä listaa. [otsikko, kategoria, kuvatiedosto img-kansiossa]
+const works = [
+  ["Subway","Commercials","subway"],
+  ["Salibandyn matka huipulle","Documentary","salibandy",{url:"https://areena.yle.fi/1-78888404", label:"Watch on Yle Areena", year:"2026", role:"Editor", company:"White Moose Productions"}],
+  ["Autoklinikka","Commercials","autoklinikka",{yt:"cLgsy6lISBk"}],
+  ["Visit Kotka-Hamina","Commercials","kotka"],
+  ["INTERSPORT – Sähköpyörät","Commercials","is_bike",{yt:"h5URnfvjZo0"}],
+  ["OP","Commercials","op"],
+  ["Wärtsilä","Corporate","wartsila",{yt:"Kxh7Gbv5fs0"}],
+  ["Heureka","Commercials","heureka",{yt:"d9334JwgQzc"}],
+  ["Luottomies","Commercials","luottomies",{yt:"iusCCVwfy7g"}],
+  ["Pfizer","Commercials","pfizer"],
+  ["Sortter","Commercials","sortter",{yt:"L0x8AWJKaJs"}],
+  ["Vastuu Group","Corporate","vastuu",{yt:"ZHkaoR13JM0"}],
+  ["K-Viinit","Commercials","kviinit"],
+  ["Saarioinen","Short-form","saarioinen",{ig:"DWBA9G_CASQ"}],
+  ["Yhteishyvä","Short-form","yhteishyva",{yt:"QAnFeg-645g", vertical:true}],
+  ["INTERSPORT – We Love Running","Commercials","wlr",{yt:"Mr-0R8Xcdb4"}]
+];
+const $ = s => document.querySelector(s);
+const dlg = $("#project");
+const embed = $("#p-embed"), load = $("#p-load");
+for (const [title, cat, img, media] of works) {
+  const b = document.createElement("button");
+  b.className = "card";
+  b.dataset.cat = cat;
+  b.innerHTML = `<span><img src="img/${img}.jpg" alt="" loading="lazy"></span><b>${title}</b>`;
+  b.onclick = () => {
+    $("#p-img").src = `img/${img}.jpg`;
+    $("#p-img").alt = title;
+    $("#p-title").textContent = title;
+    $("#p-cat").textContent = cat;
+    embed.replaceChildren();
+    embed.hidden = true;
+    $("#p-img").hidden = false;
+    $("#p-note").hidden = !!media;
+    load.hidden = !(media?.ig || media?.yt);
+    load.textContent = `▶ Watch here (loads content from ${media?.yt ? "YouTube" : "Instagram"})`;
+    embed.className = media?.yt ? (media.vertical ? "yt vertical" : "yt") : "";
+    const link = $("#p-link");
+    link.hidden = !media?.url;
+    if (media?.url) { link.href = media.url; link.textContent = `${media.label} ↗`; }
+    $("#p-year").textContent = media?.year || "[year]";
+    $("#p-role").textContent = media?.role || "[role]";
+    $("#p-company").textContent = media?.company || "[company]";
+    load.onclick = () => {
+      const f = document.createElement("iframe");
+      f.src = media.yt ? `https://www.youtube-nocookie.com/embed/${media.yt}?autoplay=1&rel=0` : `https://www.instagram.com/reel/${media.ig}/embed/`;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.title = `${title} video`;
+      f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      embed.replaceChildren(f);
+      embed.hidden = false;
+      load.hidden = $("#p-img").hidden = true;
+    };
+    dlg.showModal();
+  };
+  $("#grid").append(b);
+}
+document.querySelectorAll(".filters button").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === btn));
+  document.querySelectorAll(".card").forEach(c => c.hidden = btn.dataset.f !== "all" && c.dataset.cat !== btn.dataset.f);
+  $("#empty").hidden = !!document.querySelector(".card:not([hidden])");
+  // Short-form-näkymässä pystykuvat (img/<nimi>_916.jpg), All-näkymässä vaakakuvat
+  const tall = btn.dataset.f === "Short-form";
+  $("#grid").classList.toggle("tall", tall);
+  document.querySelectorAll('.card[data-cat="Short-form"] img').forEach(i =>
+    i.src = i.src.replace(/(_916)?\.jpg$/, tall ? "_916.jpg" : ".jpg"));
+});
+$(".close").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { if (!dlg.open) embed.replaceChildren(); });
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
