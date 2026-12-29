@@ -17,9 +17,10 @@
     <div class="filters" role="group" aria-label="Filter work">
       <button data-f="all" aria-pressed="true">All</button>
       <button data-f="Commercials" aria-pressed="false">Commercials</button>
-      <button data-f="Corporate" aria-pressed="false">Corporate</button>
+      <button data-f="Brand" aria-pressed="false">Brand</button>
       <button data-f="Documentary" aria-pressed="false">Documentary</button>
       <button data-f="Short-form" aria-pressed="false">Short-form</button>
+      <button data-f="Oldies but Goldies" aria-pressed="false">Oldies but Goldies</button>
     </div>
     <div class="grid" id="grid"></div>
     <p class="muted" id="empty" hidden>Coming soon.</p>
@@ -27,13 +28,14 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>[Draft text – replace with your own.] I am a video editor based in [city]. I cut commercials, corporate films and short-form content, with a focus on rhythm and story.</p>
-    <p class="muted">Tools: DaVinci Resolve · [add others]</p>
+    <p>I'm a video editor working across commercials, brand films, documentaries and short-form content. I've been editing since 2003, with a focus on rhythm, story and getting every cut to earn its place.</p>
+    <p class="muted">Tools: Final Cut Pro · DaVinci Resolve</p>
+    <p class="muted">Skills: Editing · Color Grading · Sound Design</p>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p><a href="mailto:samiku@gmail.com">samiku@gmail.com</a> &nbsp;/&nbsp; <a href="tel:+358503100678">050 3100 678</a></p>
+    <p><a href="mailto:samiku@gmail.com">samiku@gmail.com</a></p>
   </section>
 </main>
 <footer>
@@ -56,35 +58,42 @@
   <button id="p-load" hidden>▶ Watch here (loads content from Instagram)</button>
   <div class="body">
     <h3 id="p-title"></h3>
+    <p id="p-desc" hidden></p>
+    <div id="p-stills"></div>
     <dl>
       <div><dt>Category</dt><dd id="p-cat"></dd></div>
       <div><dt>Year</dt><dd id="p-year">[year]</dd></div>
-      <div><dt>My role</dt><dd id="p-role">[role]</dd></div>
-      <div><dt>Production</dt><dd id="p-company">[company]</dd></div>
+      <div><dt>My role</dt><dd id="p-role">Editor</dd></div>
+      <div><dt>Production</dt><dd id="p-company">Drama Moving Pictures</dd></div>
     </dl>
-    <p><a id="p-link" target="_blank" rel="noopener" hidden></a></p>
+    <p><a id="p-link" target="_blank" rel="noopener" hidden></a><span id="p-links"></span></p>
     <p class="muted" id="p-note">The project video (Vimeo / YouTube) goes here.</p>
   </div>
 </dialog>
 <script>
 // Työt: muokkaa tätä listaa. [otsikko, kategoria, kuvatiedosto img-kansiossa]
 const works = [
-  ["Subway","Commercials","subway"],
   ["Salibandyn matka huipulle","Documentary","salibandy",{url:"https://areena.yle.fi/1-78888404", label:"Watch on Yle Areena", year:"2026", role:"Editor", company:"White Moose Productions"}],
-  ["Autoklinikka","Commercials","autoklinikka",{yt:"cLgsy6lISBk"}],
-  ["Visit Kotka-Hamina","Commercials","kotka"],
-  ["INTERSPORT – Sähköpyörät","Commercials","is_bike",{yt:"h5URnfvjZo0"}],
-  ["OP","Commercials","op"],
-  ["Wärtsilä","Corporate","wartsila",{yt:"Kxh7Gbv5fs0"}],
-  ["Heureka","Commercials","heureka",{yt:"d9334JwgQzc"}],
-  ["Luottomies","Commercials","luottomies",{yt:"iusCCVwfy7g"}],
-  ["Pfizer","Commercials","pfizer"],
-  ["Sortter","Commercials","sortter",{yt:"L0x8AWJKaJs"}],
-  ["Vastuu Group","Corporate","vastuu",{yt:"ZHkaoR13JM0"}],
-  ["K-Viinit","Commercials","kviinit"],
-  ["Saarioinen","Short-form","saarioinen",{ig:"DWBA9G_CASQ"}],
-  ["Yhteishyvä","Short-form","yhteishyva",{yt:"QAnFeg-645g", vertical:true}],
-  ["INTERSPORT – We Love Running","Commercials","wlr",{yt:"Mr-0R8Xcdb4"}]
+  ["Subway","Commercials","subway",{year:"2026", desc:"Edited all videos for the “Meatballs Are Back” and “Sub of the Day” campaigns (TV, cinema and social media), including the Finnish, Swedish, Norwegian and Danish versions.", links:[["Swedish version","https://youtu.be/UejkqUeYepc"]]}],
+  ["Autoklinikka","Commercials","autoklinikka",{yt:"cLgsy6lISBk", year:"2025", links:[["Another example from the campaign","https://youtu.be/YIAMjCt7fqk"]]}],
+  ["Vastuu Group","Brand","vastuu",{yt:"ZHkaoR13JM0", year:"2026"}],
+  ["INTERSPORT","Commercials","is_bike",{yt:"h5URnfvjZo0", year:"2024"}],
+  ["Heureka","Brand","heureka",{yt:"d9334JwgQzc", url:"https://youtube.com/playlist?list=PLJzEgZEd8IT3OC5MDJ0VAoyXPQLEGHjkq", label:"See all 29 episodes of Heureka-hetki on YouTube", year:"2018–2026", company:"Drama Moving Pictures / White Moose Productions"}],
+  ["Kannustalo","Documentary","kannustalo",{yt:"Qw5wJcGPlDo", year:"2023"}],
+  ["Tokmanni – Luottomies","Brand","luottomies",{yt:"iusCCVwfy7g", year:"2024"}],
+  ["Visit Kotka-Hamina","Brand","kotka",{yt:"-1zZHLOjXTw", year:"2024"}],
+  ["Skoda","Brand","skoda",{yt:"1xsVtlfZOIM", year:"2026"}],
+  ["Wärtsilä","Brand","wartsila",{yt:"Kxh7Gbv5fs0", year:"2021", desc:"One example of the videos I have edited for Wärtsilä."}],
+  ["Pfizer","Commercials","pfizer",{year:"2025", desc:"Three commercials for the rokotesuoja.fi campaign (TV, Cinema, Social Media). Finland, Sweden.", stills:["pfizer_2","pfizer_3"]}],
+  ["Sortter","Commercials","sortter",{yt:"L0x8AWJKaJs", year:"2024"}],
+  ["SUPERCELL – SquadBusters","Brand","squadbusters",{yt:"n7QEG8ZzNhQ", year:"2024–2025", company:"Drama Moving Pictures", desc:"Edited the launch video and nine update videos for Squad Busters.", links:[["Sample 1","https://youtu.be/qN-zGNdaP08"],["Sample 2","https://youtu.be/x-spEnJJSeQ"]]}],
+  ["K-Viinit","Commercials","kviinit",{year:"2025", desc:"TV commercial for 8% wines sold in grocery stores.", stills:["KViinit_1","KViinit_2","KViinit_3","KViinit_4"]}],
+  ["Saarioinen","Short-form","saarioinen",{year:"2026", ig:"DWBA9G_CASQ"}],
+  ["Yhteishyvä","Short-form","yhteishyva",{yt:"QAnFeg-645g", year:"2025", vertical:true}],
+  ["Sinustako au pair?","Documentary","aupair_card",{yt:"s4yiypXoLow", year:"2018"}],
+  ["HelsinkiMissio – Kaukopartiomiehen viimeinen toivomus","Oldies but Goldies","helsinkimissio",{yt:"6f1TtFdiJLo", year:"2009", company:"PHS\\SCREEN"}],
+  ["OP-Pohjola","Oldies but Goldies","op_thumb",{yt:"727MN7LQX48", year:"2012", company:"!NOOB Films"}],
+  ["A-lehdet","Oldies but Goldies","alehdet",{yt:"X8PyklEfEc0", year:"2014"}],
 ];
 const $ = s => document.querySelector(s);
 const dlg = $("#project");
@@ -109,9 +118,21 @@ for (const [title, cat, img, media] of works) {
     const link = $("#p-link");
     link.hidden = !media?.url;
     if (media?.url) { link.href = media.url; link.textContent = `${media.label} ↗`; }
+    $("#p-stills").replaceChildren(...(media?.stills || []).map(name => {
+      const im = document.createElement("img");
+      im.src = `img/${name}.jpg`; im.alt = `${title} still`;
+      return im;
+    }));
+    $("#p-links").replaceChildren(...(media?.links || []).map(([text, href]) => {
+      const a = document.createElement("a");
+      a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = `${text} ↗`;
+      return a;
+    }));
     $("#p-year").textContent = media?.year || "[year]";
-    $("#p-role").textContent = media?.role || "[role]";
-    $("#p-company").textContent = media?.company || "[company]";
+    $("#p-role").textContent = media?.role || "Editor";
+    $("#p-company").textContent = media?.company || "Drama Moving Pictures";
+    $("#p-desc").textContent = media?.desc || "";
+    $("#p-desc").hidden = !media?.desc;
     load.onclick = () => {
       const f = document.createElement("iframe");
       f.src = media.yt ? `https://www.youtube-nocookie.com/embed/${media.yt}?autoplay=1&rel=0` : `https://www.instagram.com/reel/${media.ig}/embed/`;
@@ -128,7 +149,7 @@ for (const [title, cat, img, media] of works) {
 }
 document.querySelectorAll(".filters button").forEach(btn => btn.onclick = () => {
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === btn));
-  document.querySelectorAll(".card").forEach(c => c.hidden = btn.dataset.f !== "all" && c.dataset.cat !== btn.dataset.f);
+  document.querySelectorAll(".card").forEach(c => c.hidden = btn.dataset.f !== "all" && !c.dataset.cat.split(", ").includes(btn.dataset.f));
   $("#empty").hidden = !!document.querySelector(".card:not([hidden])");
   // Short-form-näkymässä pystykuvat (img/<nimi>_916.jpg), All-näkymässä vaakakuvat
   const tall = btn.dataset.f === "Short-form";
