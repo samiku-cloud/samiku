@@ -17,11 +17,12 @@ h2::after{content:"";display:block;width:48px;height:2px;background:var(--accent
 .filters button[aria-pressed=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
-.card{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start}
+.card{display:flex;flex-direction:column}
+.card button{display:flex;flex-direction:column;width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
 .card[hidden]{display:none}
-.card span{display:block;overflow:hidden}
+.card button span{display:block;overflow:hidden}
 .card img{width:100%;aspect-ratio:12/5;object-fit:cover;display:block;transition:transform .4s,opacity .4s}
-.card:hover img,.card:focus-visible img{transform:scale(1.04);opacity:.8}
+.card button:hover img,.card button:focus-visible img{transform:scale(1.04);opacity:.8}
 .card b{display:block;padding:14px 0 10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem}
 .muted{color:var(--muted)}
 p{max-width:62ch;margin-bottom:10px}
